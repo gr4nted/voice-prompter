@@ -1,0 +1,11 @@
+export { normalizeWord, normalizeToWords, normalizeHeard, editDistance } from './normalize';
+export { expandNumericToken, integerToWords } from './numbers';
+export { parseScript } from './script';
+export type { ParsedScript, ScriptToken, SpokenWord, TokenKind } from './script';
+export { ScriptAligner, DEFAULT_OPTIONS } from './aligner';
+export type { AlignerOptions, AlignResult } from './aligner';
+export { TranscriptBuffer, VoiceFollower } from './transcript';
+export type { RecognitionResult } from './transcript';
+export type { Recognizer } from './recognizer';
+export { noisySpeech, mulberry32 } from './simulate';
+export type { NoiseOptions } from './simulate';

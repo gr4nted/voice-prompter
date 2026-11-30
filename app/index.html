@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Voice Prompter</title>
+  </head>
+  <body>
+    <div id="frame">
+      <header id="bar" data-tauri-drag-region>
+        <div class="group">
+          <button id="btn-toggle" title="Start or pause (Ctrl/Cmd+Alt+Space)">Start</button>
+          <button id="btn-back" title="Back one sentence (Ctrl/Cmd+Alt+Left)">Prev</button>
+          <button id="btn-forward" title="Forward one sentence (Ctrl/Cmd+Alt+Right)">Next</button>
+        </div>
+        <div class="group">
+          <button id="btn-smaller" title="Smaller text">A-</button>
+          <button id="btn-larger" title="Larger text">A+</button>
+          <input id="opacity" type="range" min="20" max="100" step="5" title="Background opacity" />
+          <button id="btn-mirror" title="Mirror text">Mirror</button>
+          <button id="btn-click-through" title="Click-through (Ctrl/Cmd+Alt+C turns it off)">Click-through</button>
+          <button id="btn-edit" title="Manage scripts">Scripts</button>
+          <button id="btn-settings" title="Settings">Settings</button>
+        </div>
+      </header>
+
+      <main id="viewport">
+        <div id="reading-line"></div>
+        <div id="script"></div>
+      </main>
+
+      <section id="settings" class="panel" hidden>
+        <h2>Settings</h2>
+        <label>
+          Follow mode
+          <select id="set-mode">
+            <option value="voice">Follow my voice</option>
+            <option value="wpm">Fixed speed</option>
+          </select>
+        </label>
+        <label>
+          Speech source
+          <select id="set-source">
+            <option value="tauri">On-device recogniser (offline, sherpa-onnx)</option>
+            <option value="simulated">Simulated reader (demo, no microphone)</option>
+            <option value="webspeech">Browser speech API (may use a cloud service)</option>
+          </select>
+        </label>
+        <label id="mic-row">
+          Microphone
+          <div class="row">
+            <select id="set-mic"></select>
+            <button id="btn-mic-refresh" type="button" title="Refresh microphone list">Refresh</button>
+          </div>
+        </label>
+        <label>
+          Fixed speed (words per minute)
+          <input id="set-wpm" type="number" min="60" max="260" step="5" />
+        </label>
+        <label class="check">
+          <input id="set-capture" type="checkbox" />
+          Hide this window from screen sharing (support varies, test first)
+        </label>
+        <div class="hotkeys-section">
+          <div class="row between">
+            <span class="label-title">Global hotkeys</span>
+            <button id="btn-hotkeys-reset" type="button">Reset defaults</button>
+          </div>
+          <div id="hotkey-list" class="hotkey-list"></div>
+          <p class="hint">Click a shortcut and press a modifier + key combo (Esc cancels).</p>
+        </div>
+        <button id="btn-settings-close">Close</button>
+      </section>
+
+      <section id="editor" class="panel" hidden>
+        <div class="row">
+          <select id="script-list" aria-label="Saved scripts"></select>
+          <button id="btn-script-new" title="Create a new script">+ New</button>
+          <button id="btn-script-import" title="Import a .txt or .md file">Import</button>
+          <button id="btn-script-export" title="Export script as .txt">Export</button>
+          <button id="btn-script-delete" title="Delete selected script">Delete</button>
+          <input id="script-import" type="file" accept=".txt,.md,text/plain,text/markdown" hidden />
+        </div>
+        <input id="script-title" type="text" placeholder="Script title" aria-label="Script title" />
+        <textarea id="script-text" spellcheck="true" placeholder="Paste or write your script here…"></textarea>
+        <div class="row between">
+          <p id="scripts-hint" class="hint">Markers like [PAUSE] or [SLIDE 3] are shown but never matched against your voice.</p>
+          <div class="group">
+            <button id="btn-editor-close">Close</button>
+            <button id="btn-editor-save" class="active">Save</button>
+          </div>
+        </div>
+      </section>
+
+      <footer id="status"></footer>
+      <div id="grip" title="Resize"></div>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,20 @@
+{
+  "name": "voice-prompter",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Open-source floating teleprompter that follows your voice.",
+  "license": "MIT",
+  "workspaces": [
+    "engine",
+    "app"
+  ],
+  "scripts": {
+    "test": "npm run test -w @voice-prompter/engine",
+    "typecheck": "npm run typecheck -w @voice-prompter/engine && npm run typecheck -w voice-prompter-app",
+    "build:ui": "npm run build -w voice-prompter-app",
+    "dev": "npm run tauri dev -w voice-prompter-app"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
